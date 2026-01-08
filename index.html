@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carta Especial 💌</title>
+
+<style>
+    body {
+        background: #f5e9da;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+
+    .envelope {
+        width: 320px;
+        height: 220px;
+        background: #c0392b;
+        position: relative;
+        cursor: pointer;
+        perspective: 1000px;
+        border-radius: 5px;
+    }
+
+    .flap {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #e74c3c;
+        clip-path: polygon(0 0, 50% 60%, 100% 0);
+        transform-origin: top;
+        transition: transform 1s;
+        z-index: 3;
+    }
+
+    .paper {
+        position: absolute;
+        width: 90%;
+        height: 90%;
+        background: #fff;
+        top: 5%;
+        left: 5%;
+        padding: 20px;
+        box-sizing: border-box;
+        text-align: center;
+        transform: translateY(100%);
+        transition: transform 1s;
+        z-index: 1;
+        border-radius: 4px;
+    }
+
+    .paper h2 {
+        margin-top: 35px;
+        color: #c0392b;
+    }
+
+    .open .flap {
+        transform: rotateX(180deg);
+    }
+
+    .open .paper {
+        transform: translateY(0);
+    }
+</style>
+</head>
+<body>
+
+<div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="paper">
+        <h2>💌</h2>
+        <p>Esta carta é pra dizer que...</p>
+        <h2>você é uma grande gostosa 😌</h2>
+    </div>
+</div>
+
+<audio id="sound">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0cfa3a4efc.mp3?filename=paper-flip-112684.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    let opened = false;
+
+    function openLetter() {
+        const envelope = document.querySelector('.envelope');
+        const sound = document.getElementById('sound');
+
+        if (!opened) {
+            envelope.classList.add('open');
+            sound.play();
+            opened = true;
+        }
+    }
+</script>
+
+</body>
+</html>
